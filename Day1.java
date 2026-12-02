@@ -2,7 +2,7 @@ import java.util.*;
 import java.nio.file.*;
 import java.io.IOException;
 
-public class Day1 {
+public class Day1_old {
     
     public static void main(String [] args) {
         
