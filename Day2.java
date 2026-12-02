@@ -30,10 +30,10 @@ public class Day2 {
         
 
         for (int i = 0; i < res.length();) {
-            if (res.charAt(i) != roygbv[currentValue]) {
-                currentValue = (currentValue + 1) % 6;
-                result ++;
-            } 
+            
+            currentValue = (currentValue + 1) % 6;
+            result ++;
+            
             if (res.charAt(i) == roygbv[currentValue]) {
                 i++;
             }
