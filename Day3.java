@@ -18,7 +18,7 @@ public class Day3 {
 
     public static int part1(List<String> input) {
         boolean[][] grid = booleanGridCreator(input);
-        int numOfSquares = numberOfSquares(grid);
+        int numOfSquares = numberOfSquares(grid) + numberOfSquares2(grid);
         return numOfSquares;
     }
     
@@ -77,6 +77,8 @@ public class Day3 {
                 if (booleanGrid[y][x]) {
 
                     for (int x2 = x + 1; x2 < booleanGrid[0].length; x2++) {
+
+
                         if (booleanGrid[y][x2]) {
                             
                             int side = x2 - x;
@@ -84,6 +86,43 @@ public class Day3 {
 
                             if (bottomYValue < booleanGrid.length && booleanGrid[bottomYValue][x] && booleanGrid[bottomYValue][x2]) {
                                 result++;
+
+                            }
+                        }
+                    }
+                }
+            }
+        }       
+        return result;
+    }
+
+
+    public static int numberOfSquares2 (boolean[][] booleanGrid) {
+        int result = 0;
+
+        for (int y = 0; y < booleanGrid.length; y++) {
+            for (int x = 0; x < booleanGrid.length; x++) {
+                
+                if (booleanGrid[y][x]) {
+                    for (int y2 = y + 1; y2 < booleanGrid.length; y2++) {
+                        for (int x2 = x + 1; x2 < booleanGrid.length; x2++) {
+
+                            if (booleanGrid[y2][x2]) {
+
+                                int x3 = x - (y2 - y);
+                                int y3 = y + (x2 - x);
+                                int x4 = x2 - (y2 - y);
+                                int y4 = y2 + (x2 - x);
+
+                                if (x3 >= 0 && y3 < booleanGrid.length && x4 >= 0 && y4 < booleanGrid.length) {
+
+                                    int firstSquaredLength = (x2 - x) * (x2 - x) + (y2 - y) * (y2 - y);
+                                    int secondSquaredLength = (x3 - x) * (x3 - x) + (y3 - y) * (y3 - y);
+
+                                    if (firstSquaredLength == secondSquaredLength && booleanGrid[y3][x3] && booleanGrid[y4][x4]) {
+                                        result++;
+                                    }
+                                }
                             }
                         }
                     }
