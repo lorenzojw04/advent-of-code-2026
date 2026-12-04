@@ -3,7 +3,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Arrays;
 
 public class Day3 {
 
@@ -17,6 +16,11 @@ public class Day3 {
     }
 
 
+    public static int part1(List<String> input) {
+        boolean[][] grid = booleanGridCreator(input);
+        int numOfSquares = numberOfSquares(grid);
+        return numOfSquares;
+    }
     
 
     public static List<String> getInput() {
@@ -56,7 +60,36 @@ public class Day3 {
         return booleanGrid;
     }
 
+    //make a big outer loop that stays at one hash until it checks every single other hash adjacent to it
+    //i am now going to create a method that finds a hash (true) in a boolean[][] and then the next adjacent one (same y level)
+    //then it will go back to the y x index of the first value and go down to y level that is the difference of the first 2 x levels
+    //if the distances are equal between the next 2 found ones then square found
+    //if not then square not found
+    //go to the next hash and repeat
+    
+    public static int numberOfSquares (boolean[][] booleanGrid) {
+        int result = 0;
 
+        for (int y = 0; y < booleanGrid.length; y++) {
+            for (int x = 0; x < booleanGrid.length; x++) {
+                
+                //if found a hash, locate next one and the distance between them
+                if (booleanGrid[y][x]) {
 
+                    for (int x2 = x + 1; x2 < booleanGrid[0].length; x2++) {
+                        if (booleanGrid[y][x2]) {
+                            
+                            int side = x2 - x;
+                            int bottomYValue = y + side;
 
+                            if (bottomYValue < booleanGrid.length && booleanGrid[bottomYValue][x] && booleanGrid[bottomYValue][x2]) {
+                                result++;
+                            }
+                        }
+                    }
+                }
+            }
+        }       
+        return result;
+    }
 }
