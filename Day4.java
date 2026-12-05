@@ -10,7 +10,7 @@ public class Day4 {
     public static void main (String[] args) {
 
         System.out.println(part1(getInput()));
-        System.out.println(part2(getInput()));
+        System.out.println(part1(List.of(String.join("",getInput()))));
     }
 
     public static List<String> getInput() {
@@ -68,12 +68,6 @@ public class Day4 {
         }
         return result;
     }
-
-
-    public static int part2 (List<String> input) {
-
-        String oneBarcode = String.join("", input);
-        return part1(List.of(oneBarcode));
-    }
+        
 
 }
